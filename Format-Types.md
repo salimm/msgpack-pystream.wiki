@@ -1,4 +1,3 @@
-## FormatType
 
 Currently, msgpackstream supports all format types in msgpack official specification as of Sep 18 2017:
 
