@@ -45,3 +45,32 @@ THe prefix is an array of string indicating the path recursive path to the curre
 
 There are two sources of examples. Nearly all format types and useful combinations are included in unit tests that can be used as examples of using msgpackstream. Additionally, I will provide a few examples below on using [msgpack](https://github.com/vsergeev/u-msgpack-python) for serialization and msgpackstream for deserialization.
 
+### Example1:
+
+```python
+import umsgpack
+from msgpackstream.stream import unpack
+from _io import BytesIO
+
+bdata = umsgpack.packb({u"compact": True, u"schema": 0})
+
+buff = BytesIO()
+buff.write(bdata)
+buff.seek(0)
+
+events = unpack(buff)
+for event in events:
+   print(event)
+
+```
+
+The output will be:
+
+```
+([], <EventType.MAP_START: 4>, <FormatType.FIXMAP: <msgpackstream.format.Format instance at 0x103f36d88>>, None)
+([], <EventType.MAP_PROPERTY_NAME: 6>, <FormatType.FIXSTR: <msgpackstream.format.Format instance at 0x103f48560>>, 'compact')
+(['compact'], <EventType.VALUE: 1>, <FormatType.TRUE: <msgpackstream.format.Format instance at 0x103f48680>>, True)
+([], <EventType.MAP_PROPERTY_NAME: 6>, <FormatType.FIXSTR: <msgpackstream.format.Format instance at 0x103f48560>>, 'schema')
+(['schema'], <EventType.VALUE: 1>, <FormatType.POS_FIXINT: <msgpackstream.format.Format instance at 0x103f368c0>>, 0)
+([], <EventType.MAP_END: 5>, <FormatType.FIXMAP: <msgpackstream.format.Format instance at 0x103f36d88>>, None)
+```
